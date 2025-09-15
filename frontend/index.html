@@ -1,0 +1,196 @@
+# Create complete website files for Zoey's Hideout Restaurant
+
+# 1. HTML File
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoey's Hideout - Restaurant & Bar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Zoey's Hideout</h1>
+                    <p>Restaurant & Bar</p>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="menu">Menu</button>
+                    <button class="nav-btn" data-section="orders">Orders</button>
+                    <button class="nav-btn" data-section="about">About</button>
+                    <button class="cart-toggle" id="cartToggle">
+                        <span>🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="emptyCart">
+                    <p>Your cart is empty</p>
+                    <p>Add some items to get started!</p>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cartTotal">0</span></strong>
+                </div>
+                <button class="btn btn-primary checkout-btn" id="proceedCheckout">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Restaurant Info Banner -->
+        <section class="restaurant-info">
+            <div class="container">
+                <div class="info-banner">
+                    <div class="info-item">
+                        <strong>📍</strong> Dhole Patil Road, Pune
+                    </div>
+                    <div class="info-item">
+                        <strong>🕔</strong> 5:00 PM - Late Night
+                    </div>
+                    <div class="info-item">
+                        <strong>📞</strong> +91-20-XXXXXXXX
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <h2>Our Menu</h2>
+                
+                <!-- Category Filter -->
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="Indian">Indian</button>
+                    <button class="category-btn" data-category="Continental">Continental</button>
+                    <button class="category-btn" data-category="Chinese">Chinese</button>
+                    <button class="category-btn" data-category="Tandoor">Tandoor</button>
+                    <button class="category-btn" data-category="Bar">Bar</button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search menu items..." class="search-input">
+                </div>
+                
+                <!-- Menu Grid -->
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section class="orders-section" id="orders" style="display: none;">
+            <div class="container">
+                <h2>Order History</h2>
+                <div class="orders-list" id="ordersList">
+                    <p>Loading orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about" style="display: none;">
+            <div class="container">
+                <h2>About Zoey's Hideout</h2>
+                <div class="about-content">
+                    <p>Located on Dhole Patil Road in Pune, Zoey's Hideout is a dynamic restaurant and bar offering a unique blend of dining and nightlife experiences.</p>
+                    <p>We feature an eclectic menu showcasing global cuisines including Indian, Continental, Chinese, and Tandoor specialties, along with expertly crafted cocktails and mocktails.</p>
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Address:</strong> Dhole Patil Road, Pune</p>
+                        <p><strong>Phone:</strong> +91-20-XXXXXXXX</p>
+                        <p><strong>Hours:</strong> 5:00 PM - Late Night</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail">
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Address</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Enter your address for delivery"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="orderType">Order Type *</label>
+                    <select id="orderType" required>
+                        <option value="">Select order type</option>
+                        <option value="dine-in">Dine In</option>
+                        <option value="delivery">Delivery</option>
+                    </select>
+                </div>
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkoutItems"></div>
+                    <div class="total-amount">
+                        <strong>Total: ₹<span id="checkoutTotal">0</span></strong>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCheckout">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Confirmed! 🎉</h3>
+            </div>
+            <div class="success-content">
+                <p>Your order has been placed successfully!</p>
+                <p><strong>Order ID:</strong> <span id="orderIdDisplay"></span></p>
+                <p>Thank you for choosing Zoey's Hideout!</p>
+                <button class="btn btn-primary" id="closeSuccess">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>'''
